@@ -1124,7 +1124,7 @@ export class SceneManager {
           ? Math.sin(this.matchState.elapsedTime * 11.5) * 0.042 * speedRatio
           : Math.sin(this.matchState.elapsedTime * 2.4) * 0.012;
 
-      const eyeY = (p.eliminated ? 0.95 : 1.56) + strideBob;
+      const eyeY = (p.eliminated ? 0.95 : 1.56) + p.y + (p.y > 0.05 ? 0 : strideBob);
       _desiredCamPos.set(p.x, eyeY, p.z);
       this.camera.position.lerp(_desiredCamPos, 1 - Math.exp(-18 * dt));
       this.camera.position.x += shakeX * 0.5;
