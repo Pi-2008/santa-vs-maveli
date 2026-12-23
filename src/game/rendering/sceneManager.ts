@@ -133,6 +133,7 @@ export class SceneManager {
 
   // Feel, juice & dynamic weather state
   private weatherBlend = 0.5;
+  private lastAudioBlend = -1;
   private shakeTrauma = 0;
   private hitMarker = 0;
   private recoilBloom = 0;
@@ -187,7 +188,7 @@ export class SceneManager {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.08;
-    this.renderer.setPixelRatio(this.isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+    this.renderer.setPixelRatio(this.isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 1.5));
     this.renderer.shadowMap.enabled = !this.isSoftwareGl;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.setSize(
@@ -745,8 +746,11 @@ export class SceneManager {
 
     this.renderer.toneMappingExposure = THREE.MathUtils.lerp(1.06, 1.13, b);
 
-    // Crossfade environmental ambience audio
-    soundEngine.setWeatherBlend(b);
+    // Crossfade environmental ambience audio only when blend changes meaningfully
+    if (Math.abs(b - this.lastAudioBlend) >= 0.02) {
+      this.lastAudioBlend = b;
+      soundEngine.setWeatherBlend(b);
+    }
 
     // Update GLSL heat-haze waves & drifting sun glow in Kerala zone
     this.arena.heatHazeMat.uniforms.uTime.value = t;
