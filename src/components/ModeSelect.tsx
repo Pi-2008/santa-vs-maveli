@@ -1,7 +1,5 @@
-import { useState } from 'react';
-import { ArrowLeft, Bot, Check, Play, Trophy } from 'lucide-react';
+import { ArrowLeft, BookOpen, Play } from 'lucide-react';
 import gameConfig from '../config/gameConfig.json';
-import { soundEngine } from '../game/audio/soundEngine';
 import type { AiDifficulty, TeamId } from '../game/types';
 
 interface ModeSelectProps {
@@ -21,26 +19,9 @@ export function ModeSelect({
   onBack,
   onStartMatch,
 }: ModeSelectProps) {
-  const [modeSelected, setModeSelected] = useState(false);
-  const [opponentSelected, setOpponentSelected] = useState(true);
-
   const isSanta = selectedTeam === 'santa';
   const opponentName = isSanta ? 'King Maveli' : 'Santa Claus';
   const difficulties: AiDifficulty[] = ['casual', 'competitive', 'champion'];
-  const accentRing = isSanta ? 'border-sky-300 ring-2 ring-sky-300/60' : 'border-yellow-300 ring-2 ring-yellow-300/60';
-  const accentText = isSanta ? 'text-sky-300' : 'text-yellow-300';
-
-  const handleSelectMode = () => {
-    soundEngine.playUiSelect();
-    setModeSelected(true);
-  };
-
-  const handleSelectOpponent = () => {
-    soundEngine.playUiSelect();
-    setOpponentSelected(true);
-  };
-
-  const canStart = modeSelected && opponentSelected;
 
   return (
     <div className="relative flex h-full w-full flex-col overflow-hidden bg-[#0c1626] text-white">
@@ -70,84 +51,34 @@ export function ModeSelect({
       {/* Scrollable Middle Area (never clips buttons) */}
       <div className="relative z-10 flex-1 min-h-0 overflow-y-auto px-4 py-2 md:px-6">
         <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col justify-center gap-4 md:gap-5 py-1">
-          {/* Selectable Main Heading */}
-          <div className="text-center">
-            <button
-              type="button"
-              onClick={handleSelectMode}
-              aria-pressed={modeSelected}
-              className={`group inline-flex w-full sm:w-auto flex-col items-center rounded-2xl border px-6 py-3 md:px-8 md:py-3.5 transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 ${
-                isSanta ? 'focus-visible:outline-sky-300' : 'focus-visible:outline-yellow-300'
-              } ${
-                modeSelected
-                  ? `${accentRing} bg-[#101c31]/92`
-                  : 'border-white/25 bg-[#101c31]/72 hover:border-white/45 hover:bg-[#101c31]/90'
-              }`}
-            >
-              <span className="font-display flex items-center justify-center gap-2 text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-balance">
-                3D Capture the Item
-                {modeSelected && <Check className={`h-6 w-6 md:h-8 md:w-8 shrink-0 ${accentText}`} />}
-              </span>
-              <span className="mt-1 text-xs font-medium text-slate-200">
-                {modeSelected ? 'Mode selected — press Start Match below' : 'Tap here to select this mode'}
-              </span>
-            </button>
-            <p className="mt-2 text-xs sm:text-sm text-slate-300">
-              First to {gameConfig.match.targetScore} deposited treasures or highest score when time expires.
+          {/* How to Play Guide */}
+          <div className="rounded-2xl border border-white/15 bg-[#101c31]/85 p-4 md:p-5">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-300">
+              <BookOpen className="h-4 w-4 text-yellow-300" />
+              <span>How to Play</span>
+            </div>
+            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-200">
+              Face <span className="font-semibold text-white">{opponentName}</span> in 3D Capture the Item. First to{' '}
+              <span className="font-semibold text-white">{gameConfig.match.targetScore}</span> deposited treasures—or
+              highest score when time expires—wins. One hit eliminates and returns stolen items to their locker.
             </p>
-          </div>
-
-          {/* Mode & Opponent Summary */}
-          <div className="grid gap-3 sm:grid-cols-2">
-            <button
-              type="button"
-              onClick={handleSelectMode}
-              aria-pressed={modeSelected}
-              className={`rounded-xl border p-3.5 md:p-4 text-left transition-all duration-150 cursor-pointer ${
-                modeSelected
-                  ? `${accentRing} bg-[#101c31]/95`
-                  : 'border-white/15 bg-[#101c31]/80 hover:border-white/35 hover:bg-[#13223b]/90'
-              }`}
-            >
-              <div className="flex items-center justify-between gap-2 text-xs font-semibold text-white">
-                <span className="flex items-center gap-2">
-                  <Trophy className="h-4 w-4 text-yellow-300" />
-                  Game Mode
-                </span>
-                {modeSelected && <Check className={`h-4 w-4 ${accentText}`} />}
+            <div className="mt-3 grid grid-cols-2 gap-2 text-xs text-slate-300 sm:grid-cols-3">
+              <div className="rounded-lg bg-[#0b1322]/90 px-2.5 py-2 border border-white/10">
+                <span className="font-bold text-white">WASD</span> · Move
               </div>
-              <p className="font-display mt-1.5 text-lg font-bold leading-snug">
-                3D Capture the Item
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-300">
-                One hit eliminates and returns stolen items immediately to their locker. Items never drop.
-              </p>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleSelectOpponent}
-              aria-pressed={opponentSelected}
-              className={`rounded-xl border p-3.5 md:p-4 text-left transition-all duration-150 cursor-pointer ${
-                opponentSelected
-                  ? `${accentRing} bg-[#101c31]/95`
-                  : 'border-white/15 bg-[#101c31]/80 hover:border-white/35 hover:bg-[#13223b]/90'
-              }`}
-            >
-              <div className="flex items-center justify-between gap-2 text-xs font-semibold text-white">
-                <span className="flex items-center gap-2">
-                  <Bot className="h-4 w-4 text-sky-300" />
-                  Opponent
-                </span>
-                {opponentSelected && <Check className={`h-4 w-4 ${accentText}`} />}
+              <div className="rounded-lg bg-[#0b1322]/90 px-2.5 py-2 border border-white/10">
+                <span className="font-bold text-white">Mouse / Drag</span> · Look
               </div>
-              <p className="font-display mt-1.5 text-lg font-bold leading-snug">
-                Play Against Computer
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-300">
-                Facing {opponentName} with the same rules, speed, ammo capacity, and locker interactions.
-              </p>
-            </button>
+              <div className="rounded-lg bg-[#0b1322]/90 px-2.5 py-2 border border-white/10">
+                <span className="font-bold text-white">Left Click / Space</span> · Fire
+              </div>
+              <div className="rounded-lg bg-[#0b1322]/90 px-2.5 py-2 border border-white/10">
+                <span className="font-bold text-white">E</span> · Collect ammo
+              </div>
+              <div className="rounded-lg bg-[#0b1322]/90 px-2.5 py-2 border border-white/10 col-span-2 sm:col-span-2">
+                <span className="font-bold text-white">F</span> · Steal from enemy locker / Deposit in yours
+              </div>
+            </div>
           </div>
 
           {/* Difficulty Selector */}
@@ -188,21 +119,18 @@ export function ModeSelect({
       <div className="relative z-10 flex shrink-0 flex-col items-center gap-2 border-t border-white/10 bg-[#091220]/95 px-4 py-3.5 md:py-4">
         <button
           type="button"
-          disabled={!canStart}
           onClick={onStartMatch}
-          className={`font-display inline-flex min-h-12 w-full max-w-xs items-center justify-center gap-2.5 rounded-xl px-8 py-2.5 text-lg font-extrabold tracking-tight shadow-[0_10px_28px_rgba(0,0,0,0.45)] transition-all whitespace-nowrap ${
-            canStart
-              ? isSanta
-                ? 'bg-sky-300 text-slate-950 hover:scale-[1.02] hover:bg-sky-200 active:scale-[0.98] cursor-pointer'
-                : 'bg-yellow-300 text-slate-950 hover:scale-[1.02] hover:bg-yellow-200 active:scale-[0.98] cursor-pointer'
-              : 'border border-white/25 bg-white/15 text-slate-200/80 cursor-not-allowed'
+          className={`font-display inline-flex min-h-12 w-full max-w-xs items-center justify-center gap-2.5 rounded-xl px-8 py-2.5 text-lg font-extrabold tracking-tight shadow-[0_10px_28px_rgba(0,0,0,0.45)] transition-all whitespace-nowrap cursor-pointer ${
+            isSanta
+              ? 'bg-sky-300 text-slate-950 hover:scale-[1.02] hover:bg-sky-200 active:scale-[0.98]'
+              : 'bg-yellow-300 text-slate-950 hover:scale-[1.02] hover:bg-yellow-200 active:scale-[0.98]'
           }`}
         >
-          <Play className={`h-5 w-5 ${canStart ? 'fill-slate-950' : 'fill-slate-200/80'}`} />
-          {canStart ? 'Start Match' : 'Select Mode to Start'}
+          <Play className="h-5 w-5 fill-slate-950" />
+          Start Match
         </button>
         <p className="text-center text-[11px] text-slate-400">
-          WASD move · Drag to look · Space/Click throw · E collect · F steal or deposit
+          WASD move · Drag to look · Left Click / Space fire · E collect · F steal or deposit
         </p>
       </div>
     </div>
