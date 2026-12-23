@@ -45,14 +45,18 @@ export interface PlayerInput {
   collectPressed: boolean;
   throwPressed: boolean;
   interactPressed: boolean;
+  jumpPressed: boolean;
+  sprint: boolean;
 }
 
 export interface PlayerState {
   team: TeamId;
   isBot: boolean;
   x: number;
+  y: number;
   z: number;
   vx: number;
+  vy: number;
   vz: number;
   facingAngle: number; // radians; 0 points +Z, Math.PI/2 points +X
   ammo: number;

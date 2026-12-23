@@ -26,8 +26,10 @@ function createPlayer(team: TeamId, isBot: boolean): PlayerState {
     team,
     isBot,
     x: teamCfg.spawn.x,
+    y: 0,
     z: teamCfg.spawn.z,
     vx: 0,
+    vy: 0,
     vz: 0,
     facingAngle,
     ammo: gameConfig.player.startingAmmo,
@@ -175,10 +177,21 @@ function updatePlayerActions(
   const moveX = mag > 1 ? input.moveX / mag : input.moveX;
   const moveZ = mag > 1 ? input.moveZ / mag : input.moveZ;
   const speedMultiplier = player.carryingItem ? gameConfig.player.carrySpeedMultiplier : 1;
-  const speed = gameConfig.player.moveSpeed * speedMultiplier;
+  const sprintMultiplier = input.sprint ? 1.45 : 1;
+  const speed = gameConfig.player.moveSpeed * speedMultiplier * sprintMultiplier;
 
   player.vx = moveX * speed;
   player.vz = moveZ * speed;
+
+  if (input.jumpPressed && player.y <= 0.001) {
+    player.vy = 7.2;
+  }
+  player.vy -= 20 * dt;
+  player.y += player.vy * dt;
+  if (player.y <= 0) {
+    player.y = 0;
+    player.vy = 0;
+  }
 
   const resolved = resolveArenaCollisions(
     player.x + player.vx * dt,

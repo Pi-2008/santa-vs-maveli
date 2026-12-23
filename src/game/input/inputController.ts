@@ -18,6 +18,9 @@ export class InputController {
   private queuedCollect = false;
   private queuedThrow = false;
   private queuedInteract = false;
+  private queuedJump = false;
+  private sprinting = false;
+  private lastWPressTime = 0;
   private touch: TouchInputState = {
     moveX: 0,
     moveY: 0,
@@ -46,16 +49,28 @@ export class InputController {
     if (!wasDown) {
       if (code === 'KeyE') this.queuedCollect = true;
       if (code === 'KeyF') this.queuedInteract = true;
-      if (code === 'Space' || code === 'Enter') this.queuedThrow = true;
+      if (code === 'Enter') this.queuedThrow = true;
+      if (code === 'Space') this.queuedJump = true;
+      if (code === 'KeyW') {
+        const now = performance.now();
+        if (now - this.lastWPressTime <= 300) {
+          this.sprinting = true;
+        }
+        this.lastWPressTime = now;
+      }
     }
   };
 
   private handleKeyUp = (e: KeyboardEvent): void => {
     this.keys.delete(e.code);
+    if (e.code === 'KeyW') {
+      this.sprinting = false;
+    }
   };
 
   private handleBlur = (): void => {
     this.keys.clear();
+    this.sprinting = false;
   };
 
   private handleMouseDown = (e: MouseEvent): void => {
@@ -166,10 +181,13 @@ export class InputController {
     const collectPressed = this.queuedCollect || this.touch.collectQueued;
     const throwPressed = this.queuedThrow || this.touch.throwQueued;
     const interactPressed = this.queuedInteract || this.touch.interactQueued;
+    const jumpPressed = this.queuedJump;
+    const sprint = this.sprinting && this.keys.has('KeyW');
 
     this.queuedCollect = false;
     this.queuedThrow = false;
     this.queuedInteract = false;
+    this.queuedJump = false;
     this.touch.collectQueued = false;
     this.touch.throwQueued = false;
     this.touch.interactQueued = false;
@@ -182,6 +200,8 @@ export class InputController {
       collectPressed,
       throwPressed,
       interactPressed,
+      jumpPressed,
+      sprint,
     };
   }
 }

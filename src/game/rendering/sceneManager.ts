@@ -814,7 +814,7 @@ export class SceneManager {
     (['santa', 'maveli'] as TeamId[]).forEach((team) => {
       const p = this.matchState.players[team];
       const rig = this.rigs[team];
-      rig.root.position.set(p.x, 0, p.z);
+      rig.root.position.set(p.x, p.y, p.z);
       rig.root.rotation.y = p.facingAngle;
 
       // Hide own body in first-person so camera never clips inside the skull
@@ -1065,7 +1065,7 @@ export class SceneManager {
   private snapCameraToPlayer(): void {
     const p = this.matchState.players[this.humanTeam];
     if (this.cameraPreset === 'first-person') {
-      this.camera.position.set(p.x, 1.56, p.z);
+      this.camera.position.set(p.x, 1.56 + p.y, p.z);
       const fwdX = -Math.sin(this.cameraYaw);
       const fwdZ = -Math.cos(this.cameraYaw);
       _camTarget.set(p.x + fwdX * 10, 1.56 + Math.sin(this.fpsPitch) * 10, p.z + fwdZ * 10);

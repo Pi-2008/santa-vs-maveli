@@ -36,6 +36,8 @@ export class BotController {
       collectPressed: false,
       throwPressed: false,
       interactPressed: false,
+      jumpPressed: false,
+      sprint: false,
     };
 
     const me = state.players[this.team];

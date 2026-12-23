@@ -70,7 +70,13 @@ export function ModeSelect({
                 <span className="font-bold text-white">Mouse / Drag</span> · Look
               </div>
               <div className="rounded-lg bg-[#0b1322]/90 px-2.5 py-2 border border-white/10">
-                <span className="font-bold text-white">Left Click / Space</span> · Fire
+                <span className="font-bold text-white">Left Click</span> · Fire
+              </div>
+              <div className="rounded-lg bg-[#0b1322]/90 px-2.5 py-2 border border-white/10">
+                <span className="font-bold text-white">Space</span> · Jump
+              </div>
+              <div className="rounded-lg bg-[#0b1322]/90 px-2.5 py-2 border border-white/10">
+                <span className="font-bold text-white">Double-W</span> · Sprint
               </div>
               <div className="rounded-lg bg-[#0b1322]/90 px-2.5 py-2 border border-white/10">
                 <span className="font-bold text-white">E</span> · Collect ammo
@@ -130,7 +136,7 @@ export function ModeSelect({
           Start Match
         </button>
         <p className="text-center text-[11px] text-slate-400">
-          WASD move · Drag to look · Left Click / Space fire · E collect · F steal or deposit
+          WASD move · Double-W sprint · Space jump · Drag to look · Left Click fire · E collect · F steal or deposit
         </p>
       </div>
     </div>
