@@ -58,16 +58,24 @@ export class InputController {
     this.keys.clear();
   };
 
+  private handleMouseDown = (e: MouseEvent): void => {
+    if (e.button === 0) {
+      this.queuedThrow = true;
+    }
+  };
+
   public attach(): void {
     window.addEventListener('keydown', this.handleKeyDown, { passive: false });
     window.addEventListener('keyup', this.handleKeyUp);
     window.addEventListener('blur', this.handleBlur);
+    window.addEventListener('mousedown', this.handleMouseDown);
   }
 
   public detach(): void {
     window.removeEventListener('keydown', this.handleKeyDown);
     window.removeEventListener('keyup', this.handleKeyUp);
     window.removeEventListener('blur', this.handleBlur);
+    window.removeEventListener('mousedown', this.handleMouseDown);
     this.keys.clear();
   }
 

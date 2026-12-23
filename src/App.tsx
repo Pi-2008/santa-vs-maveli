@@ -190,7 +190,7 @@ export default function App() {
           }}
           onContinue={() => {
             soundEngine.playCharacterLock(selectedTeam);
-            setScreen('intro-video');
+            setScreen('mode-select');
           }}
         />
       )}
@@ -221,7 +221,7 @@ export default function App() {
           }}
           onBack={() => {
             soundEngine.playUiSelect();
-            setScreen('intro-video');
+            setScreen('character-select');
           }}
           onStartMatch={handleStartMatch}
         />
