@@ -1,0 +1,127 @@
+{
+  "arena": {
+    "halfWidth": 26,
+    "halfDepth": 16,
+    "centerZoneHalfWidth": 5.2,
+    "playerRadius": 0.72,
+    "obstaclePadding": 0.25
+  },
+  "match": {
+    "durationSeconds": 180,
+    "targetScore": 5,
+    "respawnDelaySeconds": 2.0,
+    "spawnProtectionSeconds": 1.35,
+    "bannerDurationSeconds": 2.4
+  },
+  "player": {
+    "moveSpeed": 9.2,
+    "carrySpeedMultiplier": 0.88,
+    "rotationSpeed": 12.0,
+    "maxAmmo": 5,
+    "collectRange": 3.25,
+    "collectCooldownSeconds": 0.5,
+    "throwCooldownSeconds": 0.48,
+    "interactRange": 3.6,
+    "startingAmmo": 2
+  },
+  "projectile": {
+    "speed": 26.0,
+    "radius": 0.42,
+    "height": 1.25,
+    "maxRange": 30.0,
+    "hitRadius": 1.05
+  },
+  "ammoSource": {
+    "refillAmount": 1,
+    "cooldownSeconds": 1.25
+  },
+  "teams": {
+    "santa": {
+      "displayName": "Santa Claus",
+      "shortName": "Santa",
+      "ammoName": "Snowball",
+      "ammoNamePlural": "Snowballs",
+      "itemName": "Christmas Gift",
+      "palette": {
+        "primary": "#dc2626",
+        "secondary": "#f8fafc",
+        "accent": "#38bdf8"
+      },
+      "spawn": { "x": -13.5, "z": 0 },
+      "respawn": { "x": -2.2, "z": 0 },
+      "hqDeposit": { "x": -19.5, "z": 0, "radius": 3.4 },
+      "locker": { "x": -21.2, "z": -5.8, "initialStock": 6 },
+      "ammoSources": [
+        { "id": "snow-pile-north", "x": -10.5, "z": -9.5 },
+        { "id": "snow-pile-mid", "x": -12.8, "z": 4.2 },
+        { "id": "snow-pile-south", "x": -8.2, "z": 10.6 }
+      ]
+    },
+    "maveli": {
+      "displayName": "King Maveli",
+      "shortName": "Maveli",
+      "ammoName": "Banana",
+      "ammoNamePlural": "Bananas",
+      "itemName": "Stuffed Banana",
+      "palette": {
+        "primary": "#16a34a",
+        "secondary": "#facc15",
+        "accent": "#f97316"
+      },
+      "spawn": { "x": 13.5, "z": 0 },
+      "respawn": { "x": 2.2, "z": 0 },
+      "hqDeposit": { "x": 19.5, "z": 0, "radius": 3.4 },
+      "locker": { "x": 21.2, "z": 5.8, "initialStock": 6 },
+      "ammoSources": [
+        { "id": "banana-tree-north", "x": 8.2, "z": -10.6 },
+        { "id": "banana-tree-mid", "x": 12.8, "z": -4.2 },
+        { "id": "banana-tree-south", "x": 10.5, "z": 9.5 }
+      ]
+    }
+  },
+  "obstacles": [
+    { "id": "santa-hq-body", "x": -23.6, "z": 0, "halfX": 2.4, "halfZ": 4.2, "height": 4.8 },
+    { "id": "maveli-hq-body", "x": 23.6, "z": 0, "halfX": 2.4, "halfZ": 4.2, "height": 4.8 },
+    { "id": "snow-rock-1", "x": -7.8, "z": -3.2, "halfX": 1.4, "halfZ": 1.6, "height": 1.9 },
+    { "id": "snow-rock-2", "x": -15.4, "z": 9.2, "halfX": 1.6, "halfZ": 1.3, "height": 2.0 },
+    { "id": "kerala-rock-1", "x": 7.8, "z": 3.2, "halfX": 1.4, "halfZ": 1.6, "height": 1.9 },
+    { "id": "kerala-rock-2", "x": 15.4, "z": -9.2, "halfX": 1.6, "halfZ": 1.3, "height": 2.0 },
+    { "id": "center-pillar-north", "x": 0, "z": -10.8, "halfX": 1.15, "halfZ": 1.15, "height": 2.5 },
+    { "id": "center-pillar-south", "x": 0, "z": 10.8, "halfX": 1.15, "halfZ": 1.15, "height": 2.5 }
+  ],
+  "ai": {
+    "casual": {
+      "label": "Casual",
+      "description": "Relaxed pace, wide forgiving aim, gentle defense.",
+      "moveScale": 0.52,
+      "attackRange": 8.5,
+      "aimJitterRad": 0.52,
+      "reactionSeconds": 1.85,
+      "throwChance": 0.25,
+      "defendRadius": 5.5,
+      "minAmmoBeforeSteal": 2
+    },
+    "competitive": {
+      "label": "Competitive",
+      "description": "Moderate pace, fair aim spread, steady steals.",
+      "moveScale": 0.66,
+      "attackRange": 11.5,
+      "aimJitterRad": 0.34,
+      "reactionSeconds": 1.15,
+      "throwChance": 0.42,
+      "defendRadius": 8.0,
+      "minAmmoBeforeSteal": 2
+    },
+    "champion": {
+      "label": "Champion",
+      "description": "Active pressure, solid throws, fair reaction window.",
+      "moveScale": 0.8,
+      "attackRange": 14.5,
+      "aimJitterRad": 0.2,
+      "reactionSeconds": 0.68,
+      "throwChance": 0.62,
+      "defendRadius": 10.5,
+      "minAmmoBeforeSteal": 2
+    }
+  }
+}

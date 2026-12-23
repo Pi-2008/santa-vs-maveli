@@ -1,0 +1,6 @@
+{
+  "name": "SANTA vs MAVELI",
+  "description": "A vibrant low-poly 3D capture-the-item arena battle where Santa Claus and King Maveli race to steal and return holiday treasures.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
